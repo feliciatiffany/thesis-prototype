@@ -56,7 +56,7 @@ A fourth page at `/trail`, from the third “prototype- builds” wireframe: a s
 
 ## User test (local)
 
-The user test plan compares the plain AI chat, Canvas, Source map and Paper trail, one topic each. Run it on your own laptop:
+The user test gives each person 15 minutes, one prototype and one task: work out the one sentence they'd write on "Do people remember more when they take notes by hand than on a laptop?" from four papers. Participants rotate through Canvas, Source map and Paper trail (U1, U4, U7 get Canvas, and so on). Run it on your own laptop:
 
 ```bash
 npm run study
@@ -64,8 +64,8 @@ npm run study
 
 Then open `/study`. It is the facilitator page; participants never see it.
 
-- **Run a session**: pick the participant (U1 to U6). The page shows their order from the plan: slot 1 is always the plain chat (Claude.ai) on note-taking, slots 2 to 4 are the prototypes on growth mindset, power posing and willpower. **Reset and open** puts that prototype back to the prepared board for that topic and opens it on a participant link (`?pid=u1`), which hides the prototype bar. The words to read aloud for the selected slot are below.
-- **Set up the boards** (once per topic, before the pilot): open a prototype, clear it, add the topic's four PDFs, wait until it has read them, then press **Save current** in that cell. Every participant then starts from exactly the same board.
+- **Run a session**: pick the participant. **Reset and open** puts their prototype back to the prepared board and opens it on a participant link (`?pid=u1`), which hides the prototype bar. **Start timer** highlights the current step of the 15 minutes, with the words to say.
+- **Set up the boards** (once, before the pilot): open each prototype, clear it, add the four PDFs, wait until it has read them, then press **Save current**. Every participant then starts from exactly the same board.
 - **AI answers are saved and played back.** `npm run study` saves every answer the first time it is asked and plays it back after that, waiting as long as the original took (up to 20 seconds). Run the pilot in this mode and the answers people are likely to ask for are already saved, so later sessions cost almost nothing. Only questions typed for the first time, and sentences written in Paper trail, still go to the API.
 - `npm run study:offline` never calls the API: anything not saved says "Not available in this test version". `npm run dev` works as before, live and saving nothing. You can also set `STUDY_AI=cache` or `offline` in `.env.local`.
 - Saved answers and boards are in `study-data/`, which git ignores because it holds paper text. Delete a file there to ask that question fresh. The code is in `server/study.ts` and `src/study/`.

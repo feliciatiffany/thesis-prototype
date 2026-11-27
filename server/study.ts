@@ -19,7 +19,7 @@ import { join } from "node:path";
 export type AiMode = "live" | "cache" | "offline";
 export const STUDY_APPS = ["canvas", "map", "trail"] as const;
 export type StudyApp = (typeof STUDY_APPS)[number];
-export const TOPICS = ["T2", "T3", "T4"] as const;
+export const TOPICS = ["T1"] as const;
 
 const ROOT = join(process.cwd(), "study-data");
 const CACHE = join(ROOT, "answers");
