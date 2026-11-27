@@ -81,3 +81,31 @@ export const SEED_POSITIONS = {
   urry: { x: 0.62, y: 0.75 },
   voyer: { x: 0.22, y: 0.82 },
 };
+
+/**
+ * Key sentences for the example papers, shown when you go inside one. Written by
+ * hand to match the summaries above, not copied from the papers.
+ */
+export const SEED_CLAIMS: Record<string, string[]> = {
+  mueller: [
+    "Students who took notes on laptops did worse on conceptual questions than students who wrote by hand.",
+    "Laptop note-takers tended to transcribe lectures word for word.",
+    "Word-for-word notes reflect shallower processing of the material.",
+    "Telling students not to transcribe did not stop laptop users from doing it.",
+  ],
+  morehead: [
+    "The handwriting advantage was smaller than in the original study.",
+    "Differences between handwritten and typed notes were not consistent across measures.",
+    "Typed notes still contained more words copied from the lecture.",
+  ],
+  urry: [
+    "The direct replication found no advantage for handwritten notes on conceptual questions.",
+    "Typed notes were longer and more word for word, as in the original study.",
+    "Note length predicted test performance better than note medium.",
+  ],
+  voyer: [
+    "Across studies, handwritten notes show a small overall advantage.",
+    "The size of the advantage varies a lot from study to study.",
+    "Study design explains much of the variation in results.",
+  ],
+};

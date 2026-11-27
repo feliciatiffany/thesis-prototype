@@ -30,14 +30,17 @@ Restart `npm run dev` after adding it. `.env.local` is ignored by git. Without a
 
 ## Source map prototype
 
-A third page at `/map` shows how your papers relate to each other, so you can see the background of a topic, combine papers, and dig into one paper's related research. A bar along the top of every page switches between the prototypes. It is hidden on participant links (an address with `pid` and without `debug=1`) and on `/admin`. The code is in `src/map/` and `src/components/ProtoNav.tsx`.
+A third page at `/map` shows how your papers relate to each other, so you can see the background of a topic, combine papers, and dig into one paper's related research. A bar along the top of every page switches between the prototypes. It is hidden on participant links (any address with `pid` and without `debug=1`) and on `/admin`. The code is in `src/map/` and `src/components/ProtoNav.tsx`.
 
 - **Papers** (left): add a PDF with **+ Paper (PDF)** or paste a link. For a PDF the reference list is kept; for an arXiv abstract link the full paper is read from arXiv's HTML version, references included, because that is where papers mention each other. Other web pages are read up to their first part, and the page says so.
-- **The map** (middle): every paper is analyzed by Claude as soon as it is added (`server/analyze.ts`). Each paper gets a short label and summary, and arrows show how papers relate: replicates, extends, contradicts, cites, reviews. Click a paper to see its relations, each with one sentence on how they connect and a quote from the paper that shows it. The quote is checked against the paper text; one that is not found says so. Drag papers to move them.
-- **Find related research** on a paper searches the web (`server/trail.ts`) and lists real, linked papers in the chat. **+ Add to map** reads the page in and the map updates.
-- **Ask AI** (right): ask how papers relate or how to combine them. Answers come from the papers' text, with the map's relations as context, and quote the passages they rely on. Click an arrow's label to ask about that link.
-- The starting example is the note-taking studies from the wireframe (Mueller 2014, Morehead 2019, Urry 2021, Voyer 2022). Its summaries and links were written by hand and are labelled as an example. Adding the first real paper replaces it.
-- Saved in this browser under `doubt.map.v2`. **Start empty** clears it; **Load the example** brings the example back.
+- **The map** (middle) has three layers you move in and out of. The header shows where you are (**All papers / Mueller 2014 / “sentence”**); click a step to jump back, or press **Esc** / **↑ Out**. Going in zooms into the node you opened; coming out zooms back and selects it.
+  - **All papers**: every paper is analyzed by Claude as soon as it is added (`server/analyze.ts`). Each paper gets a short label and summary, and arrows show how papers relate: replicates, extends, contradicts, cites, reviews. Click a paper to see its relations, each with a quote checked against the paper text. Drag to move.
+  - **Inside a paper** (double-click it, or **Go inside**): the 4 to 6 sentences that carry its argument, picked by Claude and copied word for word from the text (`server/ideas.ts`). A sentence you have researched shows how many sources were found and kept.
+  - **Inside a sentence** (double-click it, or **Research**): **Research this sentence** looks in your other papers and on the web for research that supports, extends or challenges that one sentence, in three columns. It stops there: no drafting or outlining.
+- **Add, erase, explore** work the same on every layer. Click a node to get its actions under it. **+ Idea** (top left) adds your own idea, linked to the selected node; double-clicking empty space adds one there. Ideas are grey; double-click one to edit it. **Remove** or **Delete** erases the selected node. **Find related** on a paper, and research on a sentence, add suggestions drawn dashed: **Keep** makes one solid (on the paper layer it becomes one of your papers), **Dismiss** erases it.
+- **Ask AI** (right): ask how papers relate or how to combine them. Inside a sentence, questions are about that sentence. Answers come from the papers' text, with the map's relations as context, and quote the passages they rely on. Click an arrow's label to ask about that link.
+- The starting example is the note-taking studies from the wireframe (Mueller 2014, Morehead 2019, Urry 2021, Voyer 2022). Its summaries, links and key sentences were written by hand and are labelled as an example. Adding the first real paper replaces it.
+- Saved in this browser under `doubt.map.v3`. **Start empty** clears it; **Load the example** brings the example back.
 
 Analysis, questions and searches use the same `ANTHROPIC_API_KEY` in `.env.local` as the canvas.
 
@@ -50,6 +53,22 @@ A fourth page at `/trail`, from the third “prototype- builds” wireframe: a s
 - **Assistant** (right): click a box, a card or an underlined sentence to pin that branch to the top of the assistant, then ask about it. Answers come from the library with the quoted passages under them. **Recommend papers** searches the web for related papers; only links that came up in the search are shown, and **+ Add to library** reads the page in. Some sites (for example ACM) block this, and the page says so.
 - The starting example is the wireframe's note-taking notes (Mueller 2014, Morehead 2019) in `src/trail/content.ts`; its quotes and page numbers are as written in the wireframe. The example papers have no text, so adding a real paper replaces them.
 - Saved in this browser under `doubt.trail.v2`. **Reset to the example** puts everything back. Uses the same `ANTHROPIC_API_KEY` as the canvas.
+
+## User test (local)
+
+The user test plan compares the plain AI chat, Canvas, Source map and Paper trail, one topic each. Run it on your own laptop:
+
+```bash
+npm run study
+```
+
+Then open `/study`. It is the facilitator page; participants never see it.
+
+- **Run a session**: pick the participant (U1 to U6). The page shows their order from the plan: slot 1 is always the plain chat (Claude.ai) on note-taking, slots 2 to 4 are the prototypes on growth mindset, power posing and willpower. **Reset and open** puts that prototype back to the prepared board for that topic and opens it on a participant link (`?pid=u1`), which hides the prototype bar. The words to read aloud for the selected slot are below.
+- **Set up the boards** (once per topic, before the pilot): open a prototype, clear it, add the topic's four PDFs, wait until it has read them, then press **Save current** in that cell. Every participant then starts from exactly the same board.
+- **AI answers are saved and played back.** `npm run study` saves every answer the first time it is asked and plays it back after that, waiting as long as the original took (up to 20 seconds). Run the pilot in this mode and the answers people are likely to ask for are already saved, so later sessions cost almost nothing. Only questions typed for the first time, and sentences written in Paper trail, still go to the API.
+- `npm run study:offline` never calls the API: anything not saved says "Not available in this test version". `npm run dev` works as before, live and saving nothing. You can also set `STUDY_AI=cache` or `offline` in `.env.local`.
+- Saved answers and boards are in `study-data/`, which git ignores because it holds paper text. Delete a file there to ask that question fresh. The code is in `server/study.ts` and `src/study/`.
 
 ## Run it
 

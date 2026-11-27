@@ -16,6 +16,7 @@ import { useStudy } from "./store/useStudy.ts";
 // The canvas prototype is its own page. It loads only when someone opens /canvas.
 const CanvasApp = lazy(() => import("./canvas/CanvasApp.tsx").then((m) => ({ default: m.CanvasApp })));
 const MapApp = lazy(() => import("./map/MapApp.tsx").then((m) => ({ default: m.MapApp })));
+const StudyPage = lazy(() => import("./study/StudyPage.tsx").then((m) => ({ default: m.StudyPage })));
 const TrailApp = lazy(() => import("./trail/TrailApp.tsx").then((m) => ({ default: m.TrailApp })));
 
 function StudyApp() {
@@ -91,6 +92,14 @@ export function App() {
           element={
             <Suspense fallback={null}>
               <TrailApp />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/study"
+          element={
+            <Suspense fallback={null}>
+              <StudyPage />
             </Suspense>
           }
         />

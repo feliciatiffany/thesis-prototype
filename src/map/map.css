@@ -641,3 +641,316 @@
   border: 1px solid #d4d4d4;
   border-radius: 6px;
 }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 1100px) {
+  .sm-side {
+    width: 200px;
+  }
+
+  .sm-chat {
+    width: 280px;
+  }
+
+  .sm-graph {
+    margin: 50px 40px 60px;
+  }
+
+  .sm-tools {
+    top: -40px;
+    left: -28px;
+  }
+
+  .sm-card {
+    width: min(340px, calc(100% - 24px));
+  }
+
+  /* The card covers the map's right side; the map keeps the whole width under it. */
+  .sm-board.has-card .sm-graph {
+    margin-right: 40px;
+  }
+}
+
+/* ---------- layers: where you are, and the zoom between layers ---------- */
+
+.sm-crumbs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  color: #999;
+  white-space: nowrap;
+}
+
+.sm .sm-crumbs button {
+  color: #777;
+}
+
+.sm .sm-crumbs button:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+.sm .sm-crumbs .is-here {
+  overflow: hidden;
+  font-weight: 600;
+  color: #111;
+  text-overflow: ellipsis;
+}
+
+.sm-graph.is-zoom-in {
+  animation: sm-zoom-in 0.32s ease-out;
+}
+
+.sm-graph.is-zoom-out {
+  animation: sm-zoom-out 0.32s ease-out;
+}
+
+@keyframes sm-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes sm-zoom-out {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-graph.is-zoom-in,
+  .sm-graph.is-zoom-out {
+    animation-duration: 0.01s;
+  }
+}
+
+/* ---------- nodes by kind ---------- */
+
+.sm-at {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+.sm-at:has(.is-selected) {
+  z-index: 3;
+}
+
+.sm .sm-at .sm-node {
+  position: static;
+  transform: none;
+}
+
+/* A key sentence, a suggestion or your idea: a small card of text. */
+.sm .sm-node.is-sentence,
+.sm .sm-node.is-lead,
+.sm .sm-node.is-idea {
+  width: 190px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  border-radius: 6px;
+}
+
+.sm .sm-node.is-sentence {
+  cursor: pointer;
+}
+
+/* Your own ideas: grey fill, so they read as yours and not the papers'. */
+.sm .sm-node.is-idea {
+  background: #ececec;
+  border-color: #ececec;
+}
+
+.sm .sm-node.is-suggested {
+  color: #555;
+  border-style: dashed;
+  border-color: #999;
+}
+
+/* The thing this layer is about. */
+.sm .sm-node.is-center {
+  width: 260px;
+  height: auto;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: default;
+  border: 1.5px solid #111;
+  border-radius: 6px;
+}
+
+.sm-center-actions {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  width: 260px;
+  font-size: 12px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* Actions for the selected node, right under it. */
+.sm-actions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid #111;
+  border-radius: 6px;
+  transform: translateX(-50%);
+}
+
+.sm .sm-actions button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.sm .sm-actions button + button {
+  border-left: 1px solid #e0e0e0;
+}
+
+.sm .sm-actions button:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.sm .sm-actions button:disabled {
+  color: #999;
+  cursor: default;
+}
+
+.sm-idea-input {
+  width: 190px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  resize: none;
+  background: #ececec;
+  border: 1.5px solid #111;
+  border-radius: 6px;
+  outline: none;
+}
+
+.sm .sm-edge-label.is-static {
+  cursor: default;
+  pointer-events: none;
+}
+
+.sm .sm-edge-label.is-static:hover {
+  color: #777;
+  text-decoration: none;
+}
+
+/* ---------- tools along the top, key along the bottom ---------- */
+
+.sm-tools {
+  position: absolute;
+  top: -48px;
+  left: -64px;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: calc(100% + 100px);
+}
+
+.sm-status {
+  overflow: hidden;
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sm-foot-note {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  font-size: 12px;
+  color: #999;
+  pointer-events: none;
+}
+
+.sm-board.has-card .sm-foot-note {
+  right: 370px;
+}
+
+.sm-key {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.sm-key-dash {
+  display: inline-block;
+  width: 22px;
+  border-top: 1.5px dashed #999;
+}
+
+.sm-graph-empty.sm-below {
+  top: calc(50% + 70px);
+}
+
+@media (max-width: 1100px) {
+  .sm-tools {
+    top: -40px;
+    left: -28px;
+  }
+}
+
+/* Cards shrink with the map, so three columns of research fit side by side. */
+.sm-graph {
+  container-type: inline-size;
+}
+
+.sm .sm-node.is-sentence,
+.sm .sm-node.is-lead,
+.sm .sm-node.is-idea,
+.sm-idea-input {
+  width: min(190px, 31cqw);
+}
+
+.sm .sm-node.is-center {
+  width: min(260px, 60cqw);
+}
+
+.sm-card {
+  z-index: 5;
+}
+
+.sm-node-meta {
+  display: block;
+  margin-top: 6px;
+  padding-top: 4px;
+  font-size: 11px;
+  color: #777;
+  border-top: 1px solid #e0e0e0;
+}
+
+.sm .sm-node.is-sentence,
+.sm .sm-node.is-lead,
+.sm .sm-node.is-idea {
+  display: block;
+}

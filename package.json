@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "study": "STUDY_AI=cache vite",
+    "study:offline": "STUDY_AI=offline vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

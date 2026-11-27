@@ -599,3 +599,37 @@ a.pt-paper-title:hover {
   margin-top: 4px;
   font-size: 12px;
 }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 1100px) {
+  .pt-library {
+    width: 200px;
+  }
+
+  .pt-chat {
+    width: 280px;
+  }
+}
+
+/* When the middle is too narrow for notes and cards side by side, the cards
+   stack under the notes and the dashed lines step aside. */
+.pt-trail {
+  container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+  .pt-answer {
+    max-width: none;
+  }
+
+  .pt-lines {
+    display: none;
+  }
+
+  .pt-card {
+    position: static;
+    width: auto;
+    margin-top: 12px;
+  }
+}

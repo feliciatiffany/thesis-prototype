@@ -6,21 +6,21 @@ const PROTOTYPES = [
   { to: "/canvas", label: "Canvas", end: false },
   { to: "/map", label: "Source map", end: false },
   { to: "/trail", label: "Paper trail", end: false },
+  { to: "/study", label: "User test", end: false },
 ] as const;
 
 const HEIGHT = 40;
 
 /**
- * Bar along the top for switching between prototypes. Hidden on a participant
- * link to the chat study (one with ?pid= and no ?debug=1), so participants
- * never see the other prototypes.
+ * Bar along the top for switching between prototypes. Hidden on any participant
+ * link (one with ?pid= and no ?debug=1), so participants never see the other
+ * prototypes or the user test page.
  */
 export function ProtoNav() {
   const { pathname, search } = useLocation();
   const params = new URLSearchParams(search);
   const participant = params.has("pid") && params.get("debug") !== "1";
-  const onStudy = !PROTOTYPES.some((p) => p.to !== "/" && pathname.startsWith(p.to));
-  const hidden = pathname === "/admin" || (participant && onStudy);
+  const hidden = pathname === "/admin" || participant;
 
   useEffect(() => {
     const root = document.documentElement;

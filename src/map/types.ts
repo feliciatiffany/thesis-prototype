@@ -24,3 +24,26 @@ export type Message =
   | { role: "assistant"; text: string; recs: Recommendation[] };
 
 export type Point = { x: number; y: number };
+
+/** Your own thought, placed on a layer and optionally linked to a node there. */
+export type Idea = { id: string; text: string; layer: string; near?: string };
+
+/**
+ * A suggested node: related research found for a paper (on the map) or for a
+ * sentence (inside it). Drawn dashed until kept.
+ */
+export type Lead = {
+  id: string;
+  layer: string;
+  near: string;
+  /** Edge label: "related", or for a sentence "supports" / "challenges" / "extends". */
+  label: string;
+  title: string;
+  why: string;
+  url?: string;
+  /** Set when the lead is a paper already on the map. */
+  sourceId?: string;
+  quote?: string;
+  quoteFound?: boolean;
+  kept: boolean;
+};
