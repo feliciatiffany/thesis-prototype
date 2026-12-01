@@ -109,7 +109,7 @@ export function seed(): {
     }),
     frame("image", "image", 560, 40, 420, 141, {
       title: "Figure 1 · Is-It-Valid",
-      src: "/paper/figure-1.png",
+      src: `${import.meta.env.BASE_URL}paper/figure-1.png`,
     }),
     frame("link", "link", 560, 260, 260, 96, { src: PAPER.url }),
   ];

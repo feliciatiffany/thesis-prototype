@@ -98,5 +98,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   if (env.ANTHROPIC_API_KEY) process.env.ANTHROPIC_API_KEY = env.ANTHROPIC_API_KEY;
   if (env.STUDY_AI) process.env.STUDY_AI = env.STUDY_AI;
-  return { plugins: [react(), tailwindcss(), spaFallback(), apiRoutes()] };
+  // BASE_PATH lets the static build live under a sub-path, such as GitHub Pages'
+  // /thesis-prototype/. Locally it stays at the root.
+  return { base: process.env.BASE_PATH || "/", plugins: [react(), tailwindcss(), spaFallback(), apiRoutes()] };
 });
