@@ -85,6 +85,18 @@ Open the address Vite prints, usually `http://localhost:5173`.
 
 Nothing in study mode calls a model or any other server after the page loads.
 
+## Quick test
+
+The study is cut down for quick testing, about five minutes:
+
+- One chat, scenario `s1` (`STUDY_SCENARIOS` in `src/config.ts`; add `s2` and `s3` back for the full study).
+- After it, one short form: the choice, the one thing that mattered most, and True / False / Not sure for each key point.
+- Then one or two ratings: trust in the assistant, and in the marks when the condition shows them.
+
+The confidence ratings, workload sliders and "would use" question are not asked. They stay in the exported files as blank, so the files keep the same columns.
+
+The live version is at https://feliciatiffany.github.io/thesis-prototype/ (published from GitHub by `.github/workflows/pages.yml`). Answers stay in each participant's browser until they download them on the end screen.
+
 ## Give someone a link
 
 Add these to the address. Leave one out and the app fills it in as described.

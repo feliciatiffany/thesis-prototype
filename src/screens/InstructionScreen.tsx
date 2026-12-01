@@ -10,8 +10,8 @@ export function InstructionScreen() {
       <div className="screen-card">
         <h1 className="text-2xl font-medium">Before you start</h1>
         <p className="mt-3 leading-relaxed">
-          You will make three everyday choices with an assistant. The products are made up for this
-          study. Use what you see in the chat.
+          You will make one everyday choice with an assistant. The products are made up for this
+          study. Use what you see in the chat. It takes about five minutes.
         </p>
         <ol className="mt-5 list-decimal space-y-3 pl-5 leading-relaxed">
           <li>Read the card at the top. It describes the situation and the choice.</li>
@@ -19,14 +19,10 @@ export function InstructionScreen() {
             Ask the assistant anything about that choice. Tap a suggestion or type your own
             question. Send at least two messages.
           </li>
-          <li>
-            When you are ready, say what you would choose, what mattered most, and whether you
-            believe the main points.
-          </li>
-          <li>A short set of questions follows each choice.</li>
+          <li>When you are ready, say what you would choose and answer a few quick questions.</li>
         </ol>
         <p className="mt-5 leading-relaxed">
-          A blue and orange bar sits on the important number or phrase. Blue is how many answers
+          A blue and orange bar sits under the important number or phrase. Blue is how many answers
           matched the assistant. Orange is the other answers. Tap the word to open the chart.
         </p>
         <p className="mt-3 leading-relaxed">

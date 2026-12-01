@@ -346,12 +346,17 @@ textarea:disabled {
   display: inline;
 }
 
+/* The key word. Its blue and orange bar sits under it like a highlighter stroke. */
 .key-hit {
   position: relative;
   display: inline-block;
-  padding-top: 8px;
   vertical-align: baseline;
   cursor: pointer;
+}
+
+/* Room for the source mark (conditions C and D) as a small superscript after the word. */
+.key-hit:has(.src-glyph) {
+  padding-right: 11px;
 }
 
 .micro-bar {
@@ -369,9 +374,26 @@ textarea:disabled {
 
 .key-hit .micro-bar {
   position: absolute;
-  top: 1px;
+  bottom: -1px;
   left: 0;
-  right: 12px;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.key-hit:has(.src-glyph) .micro-bar {
+  right: 11px;
+}
+
+.key-hit .micro-bar i {
+  height: 100%;
+}
+
+/* The bar is the key word's underline; the rest of the sentence keeps its own. */
+.key-hit .mark-dots,
+.key-hit .mark-line,
+.key-hit .mark-amber {
+  text-decoration: none;
 }
 
 .src-glyph {
@@ -382,8 +404,8 @@ textarea:disabled {
 
 .key-hit .src-glyph {
   position: absolute;
-  top: -1px;
-  right: -1px;
+  top: -3px;
+  right: 0;
 }
 
 .branch-view,
@@ -580,6 +602,50 @@ html[data-theme="dark"] button.note-pill {
   border-color: color-mix(in srgb, var(--risk) 55%, #2c2825);
   background: color-mix(in srgb, var(--risk) 22%, #2c2825);
   color: #fecaca;
+}
+
+/*
+ * Dark mode for the plain colour classes the study screens use (decision form,
+ * questionnaire, explainer, debug panel). Without these, white boxes kept their
+ * white background while their text turned light, so they read white on white.
+ */
+html[data-theme="dark"] .bg-white {
+  background-color: #34302c;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .bg-stone-50 {
+  background-color: #2c2825;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .text-stone-500,
+html[data-theme="dark"] .text-stone-600,
+html[data-theme="dark"] .text-stone-700 {
+  color: #c9c3bc;
+}
+
+html[data-theme="dark"] .text-stone-800 {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .border-stone-200,
+html[data-theme="dark"] .border-stone-300 {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .border-stone-400 {
+  border-color: #6b625a;
+}
+
+html[data-theme="dark"] .divide-stone-200 > * {
+  border-color: var(--line);
+}
+
+/* The main button: light on dark, so it still stands out. */
+html[data-theme="dark"] .bg-stone-900 {
+  background-color: var(--ink);
+  color: var(--paper);
 }
 
 /* Bar for switching between prototypes (src/components/ProtoNav.tsx). */
