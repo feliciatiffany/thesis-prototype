@@ -1,4 +1,4 @@
-import { STORAGE_KEY } from "../config.ts";
+import { STORAGE_KEY, STUDY_SCENARIOS } from "../config.ts";
 import type { StudyData } from "../types.ts";
 
 export function loadStudy(): StudyData | null {
@@ -7,6 +7,11 @@ export function loadStudy(): StudyData | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StudyData;
     if (parsed.version !== 1 || !parsed.started || !parsed.pid) return null;
+    // A session saved before the quick test may hold chats that are no longer
+    // part of it (it showed "Part 1 of 3"). Start that browser fresh instead.
+    if (parsed.mode !== "pilot" && parsed.scenarioOrder?.some((id) => !STUDY_SCENARIOS.includes(id))) {
+      return null;
+    }
     return parsed;
   } catch {
     return null;
