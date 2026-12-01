@@ -146,7 +146,8 @@ export interface UiMessage {
 export interface BeliefAnswer {
   claimId: string;
   belief: BeliefValue;
-  confidence: number;
+  /** Not asked in the quick test, so null. */
+  confidence: number | null;
 }
 
 export interface DecisionRecord {
@@ -163,13 +164,14 @@ export interface DecisionRecord {
 export interface QuestionnaireRecord {
   scenarioId: string;
   condition: string;
-  mental: number;
-  performance: number;
-  effort: number;
-  frustration: number;
+  /** The workload sliders and would_use are not asked in the quick test, so null. */
+  mental: number | null;
+  performance: number | null;
+  effort: number | null;
+  frustration: number | null;
   trust_ai: number;
   trust_markers: number | null;
-  would_use: number;
+  would_use: number | null;
 }
 
 export interface RouteTrace {

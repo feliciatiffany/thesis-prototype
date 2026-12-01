@@ -11,6 +11,12 @@ export const STREAM_CHARS = 40;
 export const STREAM_TICK_MS = 50;
 
 export const MIN_USER_TURNS = 2;
+
+/**
+ * The chats each participant does, in a quick test. s1 is the finished one;
+ * s2 and s3 are drafts. Add them back here for the full study.
+ */
+export const STUDY_SCENARIOS = ["s1"];
 export const STORAGE_KEY = "twokinds.chat.v1";
 
 export const QUADRANT_LABEL: Record<Quadrant, string> = {

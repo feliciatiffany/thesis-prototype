@@ -2,6 +2,7 @@ import { create } from "zustand";
 import {
   ANNOTATION_DELAY_MS,
   STREAM_CHARS,
+  STUDY_SCENARIOS,
   STREAM_TICK_MS,
   THINKING_MS,
 } from "../config.ts";
@@ -347,7 +348,7 @@ function pick(state: StudyStore): StudyData {
 function buildSession(pid: string): StudyData {
   const params = readStudyParams();
   const delayMs = readDelay(ANNOTATION_DELAY_MS);
-  const ids = scenarios.map((scenario) => scenario.id);
+  const ids = scenarios.map((scenario) => scenario.id).filter((id) => STUDY_SCENARIOS.includes(id));
   if (params.mode === "pilot") {
     const plan = pilotPlan(pid);
     return {

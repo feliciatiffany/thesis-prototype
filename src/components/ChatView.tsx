@@ -85,7 +85,7 @@ export function ChatView({ practice = false }: { practice?: boolean }) {
 
   return (
     <Shell
-      title={practice ? "Practice" : `Part ${index + 1} of ${order.length}`}
+      title={practice ? "Practice" : order.length > 1 ? `Part ${index + 1} of ${order.length}` : "Your choice"}
       onExplainer={condition === "D" ? openExplainer : undefined}
       signals={
         condition === "D" ? { on: showAllSignals, toggle: toggleSignals } : undefined

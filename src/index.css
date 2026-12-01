@@ -40,7 +40,7 @@ button.bare {
 .chat-shell {
   margin-inline: auto;
   display: flex;
-  height: 100dvh;
+  height: calc(100dvh - var(--proto-nav-h, 0px));
   max-width: 760px;
   flex-direction: column;
   background: color-mix(in srgb, var(--sheet) 88%, transparent);
@@ -179,7 +179,7 @@ button.note-pill {
 .screen {
   margin-inline: auto;
   display: flex;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--proto-nav-h, 0px));
   max-width: 720px;
   flex-direction: column;
   justify-content: center;
@@ -346,13 +346,17 @@ textarea:disabled {
   display: inline;
 }
 
+/* The key word. Its blue and orange bar sits under it like a highlighter stroke. */
 .key-hit {
   position: relative;
   display: inline-block;
-  padding-top: 8px;
-  margin-right: 4px;
   vertical-align: baseline;
   cursor: pointer;
+}
+
+/* Room for the source mark (conditions C and D) as a small superscript after the word. */
+.key-hit:has(.src-glyph) {
+  padding-right: 11px;
 }
 
 .micro-bar {
@@ -370,9 +374,26 @@ textarea:disabled {
 
 .key-hit .micro-bar {
   position: absolute;
-  top: 1px;
+  bottom: -1px;
   left: 0;
-  right: 12px;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.key-hit:has(.src-glyph) .micro-bar {
+  right: 11px;
+}
+
+.key-hit .micro-bar i {
+  height: 100%;
+}
+
+/* The bar is the key word's underline; the rest of the sentence keeps its own. */
+.key-hit .mark-dots,
+.key-hit .mark-line,
+.key-hit .mark-amber {
+  text-decoration: none;
 }
 
 .src-glyph {
@@ -383,8 +404,8 @@ textarea:disabled {
 
 .key-hit .src-glyph {
   position: absolute;
-  top: -1px;
-  right: -1px;
+  top: -3px;
+  right: 0;
 }
 
 .branch-view,
@@ -581,4 +602,93 @@ html[data-theme="dark"] button.note-pill {
   border-color: color-mix(in srgb, var(--risk) 55%, #2c2825);
   background: color-mix(in srgb, var(--risk) 22%, #2c2825);
   color: #fecaca;
+}
+
+/*
+ * Dark mode for the plain colour classes the study screens use (decision form,
+ * questionnaire, explainer, debug panel). Without these, white boxes kept their
+ * white background while their text turned light, so they read white on white.
+ */
+html[data-theme="dark"] .bg-white {
+  background-color: #34302c;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .bg-stone-50 {
+  background-color: #2c2825;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .text-stone-500,
+html[data-theme="dark"] .text-stone-600,
+html[data-theme="dark"] .text-stone-700 {
+  color: #c9c3bc;
+}
+
+html[data-theme="dark"] .text-stone-800 {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .border-stone-200,
+html[data-theme="dark"] .border-stone-300 {
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .border-stone-400 {
+  border-color: #6b625a;
+}
+
+html[data-theme="dark"] .divide-stone-200 > * {
+  border-color: var(--line);
+}
+
+/* The main button: light on dark, so it still stands out. */
+html[data-theme="dark"] .bg-stone-900 {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Bar for switching between prototypes (src/components/ProtoNav.tsx). */
+.proto-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--proto-nav-h, 40px);
+  padding: 0 14px;
+  font: 500 13px/1 "Inter", ui-sans-serif, system-ui, sans-serif;
+  background: #fff;
+  border-bottom: 1px solid #e2e2e2;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.proto-nav-label {
+  margin-right: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.proto-nav a {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px 10px;
+  color: #555;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.proto-nav a:hover {
+  color: #111;
+  background: #f1f1f1;
+}
+
+.proto-nav a.is-active {
+  color: #111;
+  background: #e8e8e8;
 }

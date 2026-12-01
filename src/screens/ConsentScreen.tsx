@@ -15,7 +15,7 @@ export function ConsentScreen() {
       <div className="screen-card">
       <h1 className="text-2xl font-medium">Two Kinds of Doubt</h1>
       <p className="mt-3 leading-relaxed">
-        You will chat with an assistant about a few everyday choices, then say what you would
+        You will chat with an assistant about one everyday choice, then say what you would
         decide. The assistant’s replies are prepared for this study. Please use what you see in the
         chat, not outside knowledge.
       </p>

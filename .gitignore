@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local user testing: saved AI answers and prepared boards (they hold paper text)
+study-data
